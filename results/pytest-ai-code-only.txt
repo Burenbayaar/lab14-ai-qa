@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/burenbayar/Downloads/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/burenbayar/Downloads/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests_ai_code_only/test_code_only.py::test_email_code[a@b.com-True] PASSED [ 10%]
+tests_ai_code_only/test_code_only.py::test_email_code[abc-False] PASSED  [ 20%]
+tests_ai_code_only/test_code_only.py::test_email_code[a@test.com-False] PASSED [ 30%]
+tests_ai_code_only/test_code_only.py::test_email_code[a@@b.com-True] PASSED [ 40%]
+tests_ai_code_only/test_code_only.py::test_email_code[a@bcom-True] PASSED [ 50%]
+tests_ai_code_only/test_code_only.py::test_email_code[@b.com-True] PASSED [ 60%]
+tests_ai_code_only/test_code_only.py::test_password_code[abc-weak] PASSED [ 70%]
+tests_ai_code_only/test_code_only.py::test_password_code[abcdefgh-medium] PASSED [ 80%]
+tests_ai_code_only/test_code_only.py::test_password_code[12345678-medium] PASSED [ 90%]
+tests_ai_code_only/test_code_only.py::test_password_code[abc12345-strong] PASSED [100%]
+
+============================== 10 passed in 0.02s ==============================
