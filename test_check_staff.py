@@ -35,3 +35,60 @@ def test_u1_clean_rows_have_no_duplicates():
     assert check_uniqueness(rows) == []
 
 # TODO: U2 болон бусад 5 хэмжүүрийн тестүүд
+
+from check_staff import (
+    check_completeness,
+    check_validity,
+    check_consistency,
+    check_accuracy,
+    check_timeliness,
+    k_anonymity,
+)
+
+def test_u2_duplicate_id():
+    rows = rows_of(row(), row(firstname="Сүх"))
+    assert 3 in [n for n, _ in check_uniqueness(rows)]
+
+def test_completeness_bad():
+    assert check_completeness(rows_of(row(email="")))
+
+def test_completeness_clean():
+    assert check_completeness(rows_of(row())) == []
+
+def test_validity_bad():
+    assert check_validity(rows_of(row(email="invalid")))
+
+def test_validity_clean():
+    assert check_validity(rows_of(row())) == []
+
+def test_consistency_bad():
+    assert check_consistency(rows_of(row(education="магистр")))
+
+def test_consistency_clean():
+    assert check_consistency(rows_of(row())) == []
+
+def test_accuracy_bad():
+    units = {"U01": "Компьютерийн ухааны тэнхим"}
+    assert check_accuracy(rows_of(row(unit_id="U99")), units)
+
+def test_accuracy_clean():
+    units = {"U01": "Компьютерийн ухааны тэнхим"}
+    assert check_accuracy(rows_of(row()), units) == []
+
+def test_timeliness_bad():
+    assert check_timeliness(rows_of(row(updated_at="2024-08-31")))
+
+def test_timeliness_boundary():
+    assert check_timeliness(
+        rows_of(row(updated_at="2024-09-01"))
+    ) == []
+
+def test_timeliness_clean():
+    assert check_timeliness(rows_of(row())) == []
+
+def test_k_anonymity_unique():
+    assert k_anonymity(rows_of(row())) == [2]
+
+def test_k_anonymity_group():
+    rows = rows_of(row(), row(staff_id="S10002"))
+    assert k_anonymity(rows) == []

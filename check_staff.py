@@ -28,57 +28,177 @@ def load(path):
 
 
 # ------------------------------------------------------------------ Uniqueness
+
+REQUIRED = (
+    "staff_id", "lastname", "firstname", "unit_id",
+    "unit_name", "job_title", "education", "email",
+    "hire_date", "updated_at"
+)
+
+EDUCATION = {"Бакалавр", "Магистр", "Доктор"}
+
+JOBS = {
+    "Профессор", "Дэд профессор", "Ахлах багш",
+    "Багш", "Туслах багш", "Мэргэжилтэн",
+    "Ахлах мэргэжилтэн", "Нягтлан бодогч",
+    "Номын санч", "Инженер", "Менежер"
+}
+
+def placeholder(value):
+    value = (value or "").strip().casefold()
+    value = value.translate(str.maketrans(
+        {"o": "о", "v": "ү", "y": "у", "a": "а",
+         "e": "е", "x": "х", "c": "с", "p": "р"}
+    ))
+    return value in {"-", "0", "мэдээлэл байхгүй"}
+
+def missing(value):
+    return not (value or "").strip() or placeholder(value)
+
+def parse_date(value):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
 def check_uniqueness(rows):
-    """Жишээ болгож U1-ийг бичиж өгсөн. U2-ийг (staff_id зөрчил) ТА нэм."""
     found = []
     seen = set()
+    identities = {}
+
     for n, r in rows:
         key = tuple(r.values())
+        sid = r["staff_id"]
+        person = (r["lastname"], r["firstname"])
+
         if key in seen:
             found.append((n, "U1 яг ижил мөр"))
+        elif not missing(sid):
+            if sid in identities and person != identities[sid]:
+                found.append((n, "U2 staff_id өөр хүнд давхар олгосон"))
+
         seen.add(key)
-    # TODO U2: нэг staff_id өөр овог/нэртэй хүнд олгогдсон бол доод мөр нь зөрчил
+
+        if not missing(sid):
+            identities.setdefault(sid, person)
+
     return found
 
-
-# ------------------------------------------------------------------ Completeness
 def check_completeness(rows):
-    # TODO: заавал талбар хоосон; орлуулагч утгууд ('0', '-', 'мэдээлэл байхгүй' ...)
-    return []
+    found = []
 
+    for n, r in rows:
+        for field in REQUIRED:
+            if missing(r.get(field)):
+                found.append((n, f"C1 {field} утгагүй"))
 
-# ------------------------------------------------------------------ Validity
+        for field in ("ext_phone", "room"):
+            if placeholder(r.get(field)):
+                found.append((n, f"C2 {field} орлуулагч утга"))
+
+    return found
+
 def check_validity(rows):
-    # TODO: email формат, нэг нүдэнд олон email, огноо, утас/өрөөний формат
-    return []
+    found = []
 
+    patterns = {
+        "staff_id": ("V1", r"S[0-9]{5}"),
+        "email": ("V2", r"[^@\s,;]+@[^@\s,;.]+(?:\.[^@\s,;.]+)+"),
+        "ext_phone": ("V3", r"[0-9]{4}"),
+        "room": ("V4", r"[0-9]{3}[а-яөүё]?"),
+    }
 
-# ------------------------------------------------------------------ Consistency
+    for n, r in rows:
+        for field, (rule, pattern) in patterns.items():
+            value = r[field]
+
+            if not missing(value) and not re.fullmatch(pattern, value):
+                found.append((n, f"{rule} {field} формат буруу"))
+
+        for field in ("hire_date", "updated_at"):
+            value = r[field]
+
+            if missing(value):
+                continue
+
+            parsed = parse_date(value)
+
+            if parsed is None:
+                found.append((n, f"V5 {field} огноо буруу"))
+            elif field == "hire_date" and parsed > AS_OF:
+                found.append((n, "V6 hire_date ирээдүйн огноо"))
+
+    return found
+
 def check_consistency(rows):
-    # TODO: нэрэнд латин үсэг, илүү зай, хяналттай жагсаалтаас гадуур утга
-    return []
+    found = []
 
+    for n, r in rows:
+        for field in ("lastname", "firstname"):
+            value = r[field]
 
-# ------------------------------------------------------------------ Accuracy
+            if not missing(value):
+                if not re.fullmatch(r"[А-Яа-яӨөҮүЁё-]+", value):
+                    found.append((n, f"S1 {field} бичиглэл буруу"))
+
+        if not missing(r["education"]):
+            if r["education"] not in EDUCATION:
+                found.append((n, "S2 education ангилал буруу"))
+
+        if not missing(r["job_title"]):
+            if r["job_title"] not in JOBS:
+                found.append((n, "S3 job_title ангилал буруу"))
+
+    return found
+
 def check_accuracy(rows, units):
-    # TODO: units.csv лавлахтай тулгах. units = {"U01": "Компьютерийн ухааны тэнхим", ...}
-    return []
+    found = []
 
+    for n, r in rows:
+        uid = r["unit_id"]
+        name = r["unit_name"]
 
-# ------------------------------------------------------------------ Timeliness
+        if missing(uid):
+            continue
+
+        if uid not in units:
+            found.append((n, "A1 unit_id лавлахад байхгүй"))
+        elif not missing(name) and name != units[uid]:
+            found.append((n, "A2 unit_name лавлахтай зөрсөн"))
+
+    return found
+
 def check_timeliness(rows):
-    # TODO: updated_at хуучирсан эсэх
-    return []
+    found = []
+    cutoff = date(2024, 9, 1)
 
+    for n, r in rows:
+        value = r["updated_at"]
 
-# ------------------------------------------------------------------ De-identification
+        if missing(value):
+            continue
+
+        parsed = parse_date(value)
+
+        if parsed is not None and parsed < cutoff:
+            found.append((n, "T1 updated_at хоёр жилээс хуучин"))
+
+    return found
+
 def k_anonymity(rows, qi=("unit_id", "job_title", "education")):
-    """Хагас таниулагч (qi) хослол нь ГАНЦХАН мөрт таарч буй (k=1) мөрийн дугаарууд."""
-    # TODO (Ажил 5в)
-    return []
+    counts = Counter(
+        tuple(r[field] for field in qi)
+        for _, r in rows
+    )
+
+    return [
+        n for n, r in rows
+        if counts[tuple(r[field] for field in qi)] == 1
+    ]
 
 
-# ======================================================== өөрчлөх шаардлагагүй
 DIMENSIONS = [
     ("Uniqueness", check_uniqueness), ("Completeness", check_completeness),
     ("Validity", check_validity), ("Consistency", check_consistency),

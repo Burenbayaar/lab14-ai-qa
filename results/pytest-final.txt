@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/burenbayar/Downloads/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/burenbayar/Downloads/lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 35 items
+
+tests_ai/test_validators.py::test_email[a@b.com-True] PASSED             [  2%]
+tests_ai/test_validators.py::test_email[user@example.org-True] PASSED    [  5%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [  8%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [ 11%]
+tests_ai/test_validators.py::test_email[a@@b.com-False] PASSED           [ 14%]
+tests_ai/test_validators.py::test_email[a@bcom-False] PASSED             [ 17%]
+tests_ai/test_validators.py::test_email[@b.com-False] PASSED             [ 20%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 22%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 25%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-True] PASSED          [ 28%]
+tests_ai/test_validators.py::test_password[-weak] PASSED                 [ 31%]
+tests_ai/test_validators.py::test_password[abc1234-weak] PASSED          [ 34%]
+tests_ai/test_validators.py::test_password[12345678-medium] PASSED       [ 37%]
+tests_ai/test_validators.py::test_password[abcdefgh-medium] PASSED       [ 40%]
+tests_ai/test_validators.py::test_password[!!!!!!!!-medium] PASSED       [ 42%]
+tests_ai/test_validators.py::test_password[abc12345-strong] PASSED       [ 45%]
+tests_ai/test_validators.py::test_password[abcdefg1-strong] PASSED       [ 48%]
+tests_ai/test_validators.py::test_password[1234567a-strong] PASSED       [ 51%]
+tests_ai/test_validators.py::test_password[abcdefgh123-strong] PASSED    [ 54%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 57%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 60%]
+test_check_staff.py::test_u2_duplicate_id PASSED                         [ 62%]
+test_check_staff.py::test_completeness_bad PASSED                        [ 65%]
+test_check_staff.py::test_completeness_clean PASSED                      [ 68%]
+test_check_staff.py::test_validity_bad PASSED                            [ 71%]
+test_check_staff.py::test_validity_clean PASSED                          [ 74%]
+test_check_staff.py::test_consistency_bad PASSED                         [ 77%]
+test_check_staff.py::test_consistency_clean PASSED                       [ 80%]
+test_check_staff.py::test_accuracy_bad PASSED                            [ 82%]
+test_check_staff.py::test_accuracy_clean PASSED                          [ 85%]
+test_check_staff.py::test_timeliness_bad PASSED                          [ 88%]
+test_check_staff.py::test_timeliness_boundary PASSED                     [ 91%]
+test_check_staff.py::test_timeliness_clean PASSED                        [ 94%]
+test_check_staff.py::test_k_anonymity_unique PASSED                      [ 97%]
+test_check_staff.py::test_k_anonymity_group PASSED                       [100%]
+
+============================== 35 passed in 0.04s ==============================

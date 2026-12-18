@@ -1,0 +1,108 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/burenbayar/Downloads/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/burenbayar/Downloads/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [  6%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 12%]
+test_check_staff.py::test_u2_duplicate_id FAILED                         [ 18%]
+test_check_staff.py::test_completeness_bad FAILED                        [ 25%]
+test_check_staff.py::test_completeness_clean PASSED                      [ 31%]
+test_check_staff.py::test_validity_bad FAILED                            [ 37%]
+test_check_staff.py::test_validity_clean PASSED                          [ 43%]
+test_check_staff.py::test_consistency_bad FAILED                         [ 50%]
+test_check_staff.py::test_consistency_clean PASSED                       [ 56%]
+test_check_staff.py::test_accuracy_bad FAILED                            [ 62%]
+test_check_staff.py::test_accuracy_clean PASSED                          [ 68%]
+test_check_staff.py::test_timeliness_bad FAILED                          [ 75%]
+test_check_staff.py::test_timeliness_boundary PASSED                     [ 81%]
+test_check_staff.py::test_timeliness_clean PASSED                        [ 87%]
+test_check_staff.py::test_k_anonymity_unique FAILED                      [ 93%]
+test_check_staff.py::test_k_anonymity_group PASSED                       [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_u2_duplicate_id _____________________________
+
+    def test_u2_duplicate_id():
+        rows = rows_of(row(), row(firstname="Сүх"))
+>       assert 3 in [n for n, _ in check_uniqueness(rows)]
+E       assert 3 in []
+
+test_check_staff.py:50: AssertionError
+____________________________ test_completeness_bad _____________________________
+
+    def test_completeness_bad():
+>       assert check_completeness(rows_of(row(email="")))
+E       AssertionError: assert []
+E        +  where [] = check_completeness([(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})])
+E        +    where [(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})] = rows_of({'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})
+E        +      where {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...} = row(email='')
+
+test_check_staff.py:53: AssertionError
+______________________________ test_validity_bad _______________________________
+
+    def test_validity_bad():
+>       assert check_validity(rows_of(row(email="invalid")))
+E       AssertionError: assert []
+E        +  where [] = check_validity([(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})])
+E        +    where [(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})] = rows_of({'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})
+E        +      where {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...} = row(email='invalid')
+
+test_check_staff.py:59: AssertionError
+_____________________________ test_consistency_bad _____________________________
+
+    def test_consistency_bad():
+>       assert check_consistency(rows_of(row(education="магистр")))
+E       AssertionError: assert []
+E        +  where [] = check_consistency([(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})])
+E        +    where [(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})] = rows_of({'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})
+E        +      where {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...} = row(education='магистр')
+
+test_check_staff.py:65: AssertionError
+______________________________ test_accuracy_bad _______________________________
+
+    def test_accuracy_bad():
+        units = {"U01": "Компьютерийн ухааны тэнхим"}
+>       assert check_accuracy(rows_of(row(unit_id="U99")), units)
+E       AssertionError: assert []
+E        +  where [] = check_accuracy([(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U99', ...})], {'U01': 'Компьютерийн ухааны тэнхим'})
+E        +    where [(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U99', ...})] = rows_of({'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U99', ...})
+E        +      where {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U99', ...} = row(unit_id='U99')
+
+test_check_staff.py:72: AssertionError
+_____________________________ test_timeliness_bad ______________________________
+
+    def test_timeliness_bad():
+>       assert check_timeliness(rows_of(row(updated_at="2024-08-31")))
+E       AssertionError: assert []
+E        +  where [] = check_timeliness([(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})])
+E        +    where [(2, {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})] = rows_of({'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...})
+E        +      where {'staff_id': 'S10001', 'lastname': 'Бат', 'firstname': 'Болд', 'unit_id': 'U01', ...} = row(updated_at='2024-08-31')
+
+test_check_staff.py:79: AssertionError
+___________________________ test_k_anonymity_unique ____________________________
+
+    def test_k_anonymity_unique():
+>       assert k_anonymity(rows_of(row())) == [2]
+E       assert [] == [2]
+E         
+E         Right contains one more item: 2
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         + []
+E         - [
+E         -     2,
+E         - ]
+
+test_check_staff.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED test_check_staff.py::test_u2_duplicate_id - assert 3 in []
+FAILED test_check_staff.py::test_completeness_bad - AssertionError: assert []
+FAILED test_check_staff.py::test_validity_bad - AssertionError: assert []
+FAILED test_check_staff.py::test_consistency_bad - AssertionError: assert []
+FAILED test_check_staff.py::test_accuracy_bad - AssertionError: assert []
+FAILED test_check_staff.py::test_timeliness_bad - AssertionError: assert []
+FAILED test_check_staff.py::test_k_anonymity_unique - assert [] == [2]
+========================= 7 failed, 9 passed in 0.06s ==========================
