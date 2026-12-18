@@ -56,3 +56,43 @@ FAILED tests_ai/test_validators.py::test_email[@b.com-False] - AssertionError...
 ```
 
 Засварын commit: 23d82e0
+
+## Ажил 3 — Self-healing ба семантик локатор
+
+| Туршилт | Локатор | Нотолгоо |
+|---|---|---|
+| UI v1 | #loginBtn | results/pw-v1.txt |
+| UI v2 | #loginBtn | results/pw-v2-broken.txt |
+| Self-healing | form.auth-form button[type="submit"] | results/pw-v2-healed.txt |
+| Semantic v1 | getByRole | results/pw-semantic-v1.txt |
+| Semantic v2 | getByRole | results/pw-semantic-v2.txt |
+
+### Харьцуулалт
+
+Хуучин ID локатор нь HTML бүтцийн өөрчлөлтөд эмзэг.
+AI шинэ DOM-д үндэслэн CSS локатор санал болгосон.
+Self-healing нь эвдэрсэн тестийг сэргээхэд ашигтай боловч
+шинэ CSS бүтэц өөрчлөгдвөл дахин эвдэрч болно.
+Семантик локатор нь элементийн үүрэг болон нэрийг ашигладаг.
+Иймээс тогтвортой семантик локаторыг анхнаас нь ашиглах
+нь эвдэрсний дараа засахаас илүү үр ашигтай.
+
+Энэ туршилт нь бүрэн автомат self-healing биш,
+AI-ийн саналд үндэслэсэн локаторын засвар юм.
+AI локатор болон тест санал болгосон.
+Оюутан бодит орчинд ажиллуулж үр дүнг шалгана.
+
+### Бодит үр дүн
+```text
+results/pw-semantic-v1.txt
+  1 passed (890ms)
+results/pw-semantic-v2.txt
+  1 passed (643ms)
+results/pw-v1.txt
+  1 passed (1.1s)
+results/pw-v2-broken.txt
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+  1 failed
+results/pw-v2-healed.txt
+  1 passed (868ms)
+```
