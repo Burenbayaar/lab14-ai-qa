@@ -1,0 +1,10 @@
+name,email,age,country,role
+Synthetic01,user01@example.com,20,Mongolia,user
+Synthetic02,user01@example.com,25,Japan,user
+Synthetic03,invalid-email,30,Korea,user
+Synthetic04,user04@example.com,200,China,user
+Synthetic05,user05@example.com,0,Canada,user
+,user06@example.com,32,France,user
+Synthetic07,user07@example.com,abc,Germany,user
+Synthetic08,user08@example.com,22,,user
+Synthetic09,user09@example.com,35,Mongolia,
