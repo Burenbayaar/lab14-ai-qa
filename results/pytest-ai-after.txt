@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/burenbayar/Downloads/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/burenbayar/Downloads/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 19 items
+
+tests_ai/test_validators.py::test_email[a@b.com-True] PASSED             [  5%]
+tests_ai/test_validators.py::test_email[user@example.org-True] PASSED    [ 10%]
+tests_ai/test_validators.py::test_email[abc-False] PASSED                [ 15%]
+tests_ai/test_validators.py::test_email[-False] PASSED                   [ 21%]
+tests_ai/test_validators.py::test_email[a@@b.com-False] PASSED           [ 26%]
+tests_ai/test_validators.py::test_email[a@bcom-False] PASSED             [ 31%]
+tests_ai/test_validators.py::test_email[@b.com-False] PASSED             [ 36%]
+tests_ai/test_validators.py::test_email[a@test.com-False] PASSED         [ 42%]
+tests_ai/test_validators.py::test_email[a@.com-True] PASSED              [ 47%]
+tests_ai/test_validators.py::test_email[A@TEST.COM-True] PASSED          [ 52%]
+tests_ai/test_validators.py::test_password[-weak] PASSED                 [ 57%]
+tests_ai/test_validators.py::test_password[abc1234-weak] PASSED          [ 63%]
+tests_ai/test_validators.py::test_password[12345678-medium] PASSED       [ 68%]
+tests_ai/test_validators.py::test_password[abcdefgh-medium] PASSED       [ 73%]
+tests_ai/test_validators.py::test_password[!!!!!!!!-medium] PASSED       [ 78%]
+tests_ai/test_validators.py::test_password[abc12345-strong] PASSED       [ 84%]
+tests_ai/test_validators.py::test_password[abcdefg1-strong] PASSED       [ 89%]
+tests_ai/test_validators.py::test_password[1234567a-strong] PASSED       [ 94%]
+tests_ai/test_validators.py::test_password[abcdefgh123-strong] PASSED    [100%]
+
+============================== 19 passed in 0.02s ==============================
